@@ -1,0 +1,10 @@
+<mat-form-field class="search-field">
+  <mat-label>{{ placeholder }}</mat-label>
+  <span matPrefix class="emoji-icon">🔍</span>
+  <input matInput type="text" [value]="searchQuery" (input)="onSearchInput($event)" placeholder="{{ placeholder }}" />
+  @if (searchQuery) {
+  <button mat-icon-button matSuffix (click)="onClear()">
+    <span class="emoji-icon">×</span>
+  </button>
+  }
+</mat-form-field>

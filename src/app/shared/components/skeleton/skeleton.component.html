@@ -1,0 +1,25 @@
+@switch(type) {
+@case('card') {
+@for (item of items; track $index) {
+<div class="skeleton-card">
+    <div class="skeleton skeleton-header"></div>
+    <div class="skeleton skeleton-content"></div>
+    <div class="skeleton skeleton-content" style="width: 90%;"></div>
+    <div class="skeleton-footer">
+        <div class="skeleton" style="width: 30%;"></div>
+        <div class="skeleton" style="width: 40%;"></div>
+    </div>
+</div>
+}
+}
+@case('line') {
+@for (item of items; track $index) {
+<div class="skeleton" [style.height]="height" [style.width]="width" style="margin-bottom: 12px;"></div>
+}
+}
+@case('text') {
+@for (item of items; track $index) {
+<div class="skeleton skeleton-text"></div>
+}
+}
+}

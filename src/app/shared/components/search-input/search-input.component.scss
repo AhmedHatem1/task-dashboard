@@ -1,0 +1,24 @@
+.search-field {
+  width: 100%;
+
+  ::ng-deep {
+    .mdc-text-field {
+      width: 100%;
+    }
+
+    .mat-mdc-form-field-hint-wrapper {
+      display: none;
+    }
+
+    .mat-mdc-icon-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .emoji-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+}

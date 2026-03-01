@@ -1,0 +1,22 @@
+<mat-card class="stat-card">
+  <mat-card-content>
+    <div class="stat-icon" [class.stat-icon-solid]="iconVariant === 'solid'">
+      <mat-icon [style.color]="iconVariant === 'solid' ? 'white' : color">{{ icon }}</mat-icon>
+    </div>
+    <p class="stat-title">{{ title }}</p>
+    <p class="stat-value">{{ value }}</p>
+    <p class="stat-change" [ngClass]="'change-' + changeType">
+      @switch(changeType) {
+      @case('positive') {
+      <span class="change-text">{{ change }} {{ changeLabel }}</span>
+      }
+      @case('negative') {
+      <span class="change-text">{{ change }} {{ changeLabel }}</span>
+      }
+      @case('neutral') {
+      <span class="change-text">{{ changeLabel || change }}</span>
+      }
+      }
+    </p>
+  </mat-card-content>
+</mat-card>

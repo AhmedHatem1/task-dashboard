@@ -1,0 +1,122 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="task-form">
+    <mat-form-field class="full-width" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Task Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter task title" />
+      @if (form.get('title')?.hasError('required') && form.get('title')?.touched) {
+      <mat-error>Title is required</mat-error>
+      }
+      @if (form.get('title')?.hasError('minlength') && form.get('title')?.touched) {
+      <mat-error>Title must be at least 3 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="full-width" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="4" placeholder="Describe the task"></textarea>
+      @if (form.get('description')?.hasError('required') && form.get('description')?.touched) {
+      <mat-error>Description is required</mat-error>
+      }
+      @if (form.get('description')?.hasError('minlength') && form.get('description')?.touched) {
+      <mat-error>Description must be at least 10 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority" panelClass="task-dialog-select-panel">
+          <mat-option value="low">Low</mat-option>
+          <mat-option value="medium">Medium</mat-option>
+          <mat-option value="high">High</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="form-field" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" panelClass="task-dialog-select-panel">
+          <mat-option value="todo">To Do</mat-option>
+          <mat-option value="in_progress">In Progress</mat-option>
+          <mat-option value="done">Done</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Due Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dueDate" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        @if (form.get('dueDate')?.hasError('required') && form.get('dueDate')?.touched) {
+        <mat-error>Due date is required</mat-error>
+        }
+        @if (form.get('dueDate')?.hasError('futureDate') && form.get('dueDate')?.touched) {
+        <mat-error>Due date must be in the future</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="form-field" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Assign To</mat-label>
+        <mat-select formControlName="assigneeId" panelClass="task-dialog-select-panel">
+          <mat-option value="" disabled>Select assignee</mat-option>
+          @for (assignee of assignees; track assignee.id) {
+          <mat-option [value]="assignee.id">{{ assignee.name }}</mat-option>
+          }
+        </mat-select>
+        @if (assignees.length === 0 && !loadingAssignees) {
+        <mat-hint>No assignees available.</mat-hint>
+        }
+        @if (form.get('assigneeId')?.hasError('required') && form.get('assigneeId')?.touched) {
+        <mat-error>Assignee is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    @if (form.contains('completedAt')) {
+    <div class="form-row">
+      <mat-form-field class="full-width" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Completion Date</mat-label>
+        <input matInput [matDatepicker]="completedPicker" formControlName="completedAt" />
+        <mat-datepicker-toggle matSuffix [for]="completedPicker"></mat-datepicker-toggle>
+        <mat-datepicker #completedPicker></mat-datepicker>
+        @if (form.get('completedAt')?.hasError('required') && form.get('completedAt')?.touched) {
+        <mat-error>Completion date is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+    }
+
+    <div class="tags-section full-width">
+      <label for="tag-input">Tags</label>
+      <div class="tag-input">
+        <input id="tag-input" type="text" [(ngModel)]="newTag" (keyup.enter)="addTag()"
+          placeholder="Add tag and press Enter" [ngModelOptions]="{ standalone: true }" />
+        <button mat-icon-button (click)="addTag()" type="button">
+          <span class="emoji-icon">+</span>
+        </button>
+      </div>
+      @if (form.get('tags')?.value && form.get('tags')?.value.length > 0) {
+      <mat-chip-set aria-label="Tags">
+        @for (tag of form.get('tags')?.value; track tag) {
+        <mat-chip>
+          {{ tag }}
+          <button matChipRemove (click)="removeTag(tag)">
+            <span class="emoji-icon">×</span>
+          </button>
+        </mat-chip>
+        }
+      </mat-chip-set>
+      }
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="onSubmit()" [disabled]="form.invalid">
+    {{ isEditMode ? 'Update' : 'Create' }} Task
+  </button>
+</mat-dialog-actions>

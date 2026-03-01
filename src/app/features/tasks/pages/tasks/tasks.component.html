@@ -1,0 +1,101 @@
+<div class="tasks-container">
+  <div class="tasks-header">
+    <div class="filter-tabs">
+      <button type="button" class="tab" [class.active]="selectedStatusIndex === 0" (click)="onTabChange(0)">
+        All
+      </button>
+      <button type="button" class="tab" [class.active]="selectedStatusIndex === 1" (click)="onTabChange(1)">
+        To Do
+      </button>
+      <button type="button" class="tab" [class.active]="selectedStatusIndex === 2" (click)="onTabChange(2)">
+        In Progress
+      </button>
+      <button type="button" class="tab" [class.active]="selectedStatusIndex === 3" (click)="onTabChange(3)">
+        Done
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <mat-form-field class="filter-field design-dropdown" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Priority</mat-label>
+        <mat-select [value]="priorityFilter()" (selectionChange)="onPriorityFilterChange($event.value)">
+          <mat-option [value]="null">All Priorities</mat-option>
+          @for (priority of priorities; track priority) {
+          <mat-option [value]="priority">{{ priority | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <button matButton="filled" color="primary" (click)="onCreateTask()" class="create-btn">
+        <span class="emoji-icon">+</span>
+        New Task
+      </button>
+    </div>
+  </div>
+
+  <!-- Board View -->
+  <div class="board-container" cdkDropListGroup>
+    @if (loading()) {
+    @for (i of [1, 2, 3]; track i) {
+    <div class="column">
+      <h2>Loading...</h2>
+      <app-skeleton type="card" [count]="3"></app-skeleton>
+    </div>
+    }
+    } @else {
+    <div class="column">
+      <div class="column-header">
+        <h2>TO DO</h2>
+        <span class="count">{{ byStatus().todo.length }}</span>
+      </div>
+      <div class="tasks-list" cdkDropList id="todo" [cdkDropListData]="byStatus().todo"
+        (cdkDropListDropped)="onTaskDrop($event)">
+        @if (byStatus().todo.length > 0) {
+        @for (task of byStatus().todo; track task.id) {
+        <app-task-card [task]="task" (edit)="onEditTask($event)" (delete)="onDeleteTask($event)"
+          (statusChange)="onStatusChange($event)" cdkDrag [cdkDragData]="task"></app-task-card>
+        }
+        } @else {
+        <p class="empty-state">No tasks yet</p>
+        }
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="column-header">
+        <h2>IN PROGRESS</h2>
+        <span class="count">{{ byStatus().inProgress.length }}</span>
+      </div>
+      <div class="tasks-list" cdkDropList id="in_progress" [cdkDropListData]="byStatus().inProgress"
+        (cdkDropListDropped)="onTaskDrop($event)">
+        @if (byStatus().inProgress.length > 0) {
+        @for (task of byStatus().inProgress; track task.id) {
+        <app-task-card [task]="task" (edit)="onEditTask($event)" (delete)="onDeleteTask($event)"
+          (statusChange)="onStatusChange($event)" cdkDrag [cdkDragData]="task"></app-task-card>
+        }
+        } @else {
+        <p class="empty-state">No tasks in progress</p>
+        }
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="column-header">
+        <h2>DONE</h2>
+        <span class="count">{{ byStatus().done.length }}</span>
+      </div>
+      <div class="tasks-list" cdkDropList id="done" [cdkDropListData]="byStatus().done"
+        (cdkDropListDropped)="onTaskDrop($event)">
+        @if (byStatus().done.length > 0) {
+        @for (task of byStatus().done; track task.id) {
+        <app-task-card [task]="task" (edit)="onEditTask($event)" (delete)="onDeleteTask($event)"
+          (statusChange)="onStatusChange($event)" cdkDrag [cdkDragData]="task"></app-task-card>
+        }
+        } @else {
+        <p class="empty-state">No completed tasks</p>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>

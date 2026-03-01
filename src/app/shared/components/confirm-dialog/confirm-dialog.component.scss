@@ -1,0 +1,24 @@
+/* Confirm Dialog Styles */
+::ng-deep {
+  .confirm-dialog {
+    .mdc-dialog__surface {
+      border-radius: 8px;
+    }
+
+    .mdc-dialog__title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .mdc-dialog__content {
+      color: #6b7280;
+      font-size: 0.875rem;
+      padding: 1rem 1.5rem;
+    }
+
+    .mdc-dialog__actions {
+      padding: 1rem 1.5rem;
+    }
+  }
+}

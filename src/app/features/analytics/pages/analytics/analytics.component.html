@@ -1,0 +1,57 @@
+<div class="analytics-container">
+    <div class="analytics-header">
+        <h1>Analytics</h1>
+        <p class="subtitle">Task performance and insights</p>
+    </div>
+
+    @if (loading()) {
+    @for (i of [1, 2, 3]; track i) {
+    <app-skeleton type="card"></app-skeleton>
+    }
+    } @else if (analytics()) {
+    <!-- Metrics Grid -->
+    <div class="metrics-grid">
+        <mat-card class="metric-card">
+            <mat-card-content>
+                <h3>Total Tasks</h3>
+                <p class="value">{{ analytics()!.totalTasks }}</p>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+            <mat-card-content>
+                <h3>Completed</h3>
+                <p class="value">{{ analytics()!.completedTasks }}</p>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+            <mat-card-content>
+                <h3>In Progress</h3>
+                <p class="value">{{ analytics()!.inProgressTasks }}</p>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+            <mat-card-content>
+                <h3>Overdue</h3>
+                <p class="value">{{ analytics()!.overdueTasks }}</p>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+            <mat-card-content>
+                <h3>Completion Rate</h3>
+                <p class="value">{{ analytics()!.completionRate | number: '1.0-2' }}%</p>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+            <mat-card-content>
+                <h3>Avg per Assignee</h3>
+                <p class="value">{{ analytics()!.avgTasksPerAssignee | number: '1.0-2' }}</p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    }
+</div>

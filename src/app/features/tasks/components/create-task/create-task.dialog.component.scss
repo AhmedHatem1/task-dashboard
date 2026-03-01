@@ -1,0 +1,212 @@
+/* Dialog container */
+:host {
+  display: block;
+}
+
+/* Global datepicker enhancement */
+::ng-deep {
+  .mat-datepicker-content {
+    background: white !important;
+    border-radius: 12px !important;
+    background-color: white !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+
+    .mat-calendar {
+      background: white;
+    }
+  }
+
+  .mat-calendar-body-cell-content {
+    border-radius: 4px;
+  }
+
+  .mat-calendar-body-selected {
+    background-color: #2563eb !important;
+    color: white !important;
+  }
+}
+
+.task-form {
+  min-width: 480px;
+  padding: 0;
+
+  @media (max-width: 600px) {
+    min-width: 100%;
+    width: 90vw;
+  }
+}
+
+/* Form fields - outline appearance for proper label alignment above controls */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 0;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-field {
+  mat-form-field {
+    width: 100%;
+  }
+
+  textarea {
+    font-family: inherit;
+    font-size: 0.9375rem;
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+  }
+}
+
+/* Full width fields */
+.full-width {
+  margin-bottom: 0;
+}
+
+/* Dialog styling - targets overlay when panelClass="create-task-dialog" */
+:host-context(.create-task-dialog) {
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+  }
+
+  .mat-mdc-dialog-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: #1f2937;
+    padding: 1.5rem 1.5rem 1rem;
+    margin: 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .mat-mdc-dialog-content {
+    padding: 1.5rem !important;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .mat-mdc-dialog-actions {
+    padding: 1rem 1.5rem 1.5rem !important;
+    border-top: 1px solid #f3f4f6;
+    gap: 0.75rem;
+  }
+
+  mat-form-field {
+    margin-bottom: 1.25rem;
+    display: block;
+
+    &.full-width {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  /* Enhanced validation - clean design */
+  .mat-mdc-form-field-error,
+  .mat-error {
+    font-size: 0.8125rem !important;
+    color: #dc2626 !important;
+    margin-top: 0.35rem !important;
+    font-weight: 500 !important;
+  }
+
+  .mat-mdc-form-field.mat-form-field-appearance-outline {
+    .mat-mdc-text-field-wrapper {
+      background: #fafafa;
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #e5e7eb;
+    }
+  }
+}
+
+/* Tags section */
+.tags-section {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #f3f4f6;
+
+  label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+  }
+
+  .tag-input {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+
+    &:focus-within {
+      border-color: #2563eb;
+      outline: none;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.9375rem;
+      padding: 0.25rem 0;
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    button {
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .emoji-icon {
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      &:hover {
+        background: rgba(37, 99, 235, 0.08);
+      }
+    }
+  }
+
+  mat-chip-set {
+    margin-top: 0.75rem;
+  }
+
+  ::ng-deep .mat-mdc-chip {
+    background: #e0e7ff !important;
+    color: #4338ca !important;
+
+    button[matChipRemove] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.5rem;
+
+      .emoji-icon {
+        font-size: 1rem;
+        line-height: 1;
+      }
+    }
+  }
+}
